@@ -142,8 +142,7 @@ class ModelView(private val s: ModelSettings, private val scope: CoroutineScope,
                     "Name the dominant color in the image. Reply with one English word.", "What color is this image?", redSquare())
                 timing = r
                 val answer = r.text.trim()
-                val words = answer.lowercase().split(Regex("[^\\p{L}]+")).filter { it.isNotEmpty() }
-                testOk = words == listOf("red")
+                testOk = ModelConnectionCheck.passed(answer)
                 if (answer.isEmpty()) testError = noAnswer
                 else if (testOk == false) testError = "$inconclusive\n$replyLabel ${answer.take(160)}"
             } catch (e: ApiError) {
@@ -357,4 +356,17 @@ fun modelName(id: String) = when (id) {
     "openrouter/free" -> stringResource(R.string.m_auto_free)
     "openrouter/auto" -> stringResource(R.string.m_auto_openrouter)
     else -> id
+}
+
+/** The red-square test only proves image input works; many vision models explain or answer in Chinese. */
+internal object ModelConnectionCheck {
+    private const val COLOR = """(?i)\b(red|crimson|scarlet)\b|红色|红"""
+    private const val NEGATIVE = """(?i)\b(not|no|cannot|can't|unable|don't|doesn't|didn't|fail(?:ed)?|unsupported)\b|不支持|无法|不能|看不|没有|不是"""
+
+    fun passed(answer: String): Boolean {
+        val a = answer.trim().lowercase()
+        if (a.isEmpty()) return false
+        if (Regex(NEGATIVE).containsMatchIn(a)) return false
+        return Regex(COLOR).containsMatchIn(a)
+    }
 }

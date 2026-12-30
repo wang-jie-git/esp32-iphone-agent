@@ -451,7 +451,7 @@
     <string name="m_first_token">First answer token</string>
     <string name="m_timing_footer">Includes network and model processing time.</string>
     <string name="m_no_answer">Connected, but the model returned no answer. Try again or choose another vision model.</string>
-    <string name="m_inconclusive">Connected, but the image check was inconclusive. Try again or choose a specific vision model.</string>
+    <string name="m_inconclusive">Connected, but the image test did not recognize the expected color. Try again or choose a specific vision model that accepts image input.</string>
     <string name="m_model_reply">Model reply:</string>
     <string name="m_seconds">%1$.2f s</string>
     <string name="m_others">Others</string>
