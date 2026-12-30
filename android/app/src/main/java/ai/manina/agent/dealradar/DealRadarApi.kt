@@ -12,7 +12,7 @@ import java.net.HttpURLConnection
 import java.net.URL
 import java.util.UUID
 
-/** Thin HTTPS client for NocoCRM `/api/secondhand/companion/bridge/*` with a scoped `drc_` Bearer token. */
+/** Thin HTTPS client for NocoCRM companion bridge endpoints with a scoped `drc_` Bearer token. */
 class DealRadarApi(private val context: Context, private val config: DealRadarConfig) {
 
     class BridgeException(val code: Int, message: String) : Exception(message)

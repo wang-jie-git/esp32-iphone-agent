@@ -25,11 +25,11 @@ class DealRadarShareActivity : Activity() {
         }
     }
 
-    private fun intent.streamUri(): Uri? =
+    private fun Intent.streamUri(): Uri? =
         if (Build.VERSION.SDK_INT >= 33) getParcelableExtra(Intent.EXTRA_STREAM, Uri::class.java)
         else @Suppress("DEPRECATION") getParcelableExtra(Intent.EXTRA_STREAM)
 
-    private fun intent.streamUris(): List<Uri> {
+    private fun Intent.streamUris(): List<Uri> {
         val list = if (Build.VERSION.SDK_INT >= 33) getParcelableArrayListExtra(Intent.EXTRA_STREAM, Uri::class.java)
             else @Suppress("DEPRECATION") getParcelableArrayListExtra(Intent.EXTRA_STREAM)
         return list.orEmpty()
