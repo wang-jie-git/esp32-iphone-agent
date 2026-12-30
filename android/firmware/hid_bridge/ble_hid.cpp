@@ -98,6 +98,8 @@ bool ble_hid_allows(int handle) {
   return handle >= 0 && target.allows(handle, ble_hid_trusted(handle));
 }
 
+uint16_t ble_hid_service_handle() { return hidDevice ? hidDevice->getHidService()->getHandle() : 0; }
+
 bool ble_hid_ready() {
   return ble_hid_trusted(BleHidTarget::peer(target.session()));
 }

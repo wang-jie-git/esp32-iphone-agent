@@ -19,6 +19,7 @@ enum class Provider(val id: String, val title: String, val baseUrl: String, val 
     Nebius("nebius", "Nebius", "https://api.tokenfactory.nebius.com/v1", "https://tokenfactory.nebius.com/"),
     HCompany("hCompany", "H Company", "https://api.hcompany.ai/v1", "https://hub.hcompany.ai/"),
     Zhipu("zhipu", "Zhipu GLM", "https://open.bigmodel.cn/api/paas/v4", "https://open.bigmodel.cn/usercenter/apikeys"),
+    Agnes("agnes", "Agnes AI", "https://api.agnes-ai.cn/v1", "https://agnes-ai.cn/"),
     Others("others", "Others", "", null);
 
     val host: String get() = runCatching { java.net.URI(baseUrl).host }.getOrNull().orEmpty()
@@ -27,7 +28,7 @@ enum class Provider(val id: String, val title: String, val baseUrl: String, val 
     /** The provider list's mark: one or two letters on a quiet square (iOS draws the brand marks). */
     val letter: String get() = when (this) {
         Manina -> "M"; OpenAI -> "AI"; Gemini -> "G"; Qwen, QwenIntl -> "Q"; DeepSeek -> "DS"; OpenRouter -> "OR"
-        Nvidia -> "N"; Nebius -> "Ne"; HCompany -> "H"; Zhipu -> "Z"; Others -> ""
+        Nvidia -> "N"; Nebius -> "Ne"; HCompany -> "H"; Zhipu -> "Z"; Agnes -> "A"; Others -> ""
     }
 
     companion object {
@@ -58,6 +59,7 @@ object TestedModels {
         Provider.Nebius -> listOf(TestedModel("nvidia/Nemotron-3.5-Super-VL", NO_TEMPLATE_THINKING), TestedModel("openbmb/MiniCPM-V-4_5"))
         Provider.HCompany -> listOf("holo4-35b-a3b", "holo3-1-35b-a3b").map { TestedModel(it, NO_TEMPLATE_THINKING) }
         Provider.Zhipu -> listOf(TestedModel("glm-4.6v-flash", """{"thinking": {"type": "disabled"}}"""), TestedModel("glm-4.1v-thinking-flash"))
+        Provider.Agnes -> listOf(TestedModel("agnes-3.0-flash", NO_TEMPLATE_THINKING, recommended = true))
         else -> emptyList()
     }
 
