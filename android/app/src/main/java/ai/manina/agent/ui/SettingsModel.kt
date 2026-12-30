@@ -361,12 +361,12 @@ fun modelName(id: String) = when (id) {
 /** The red-square test only proves image input works; many vision models explain or answer in Chinese. */
 internal object ModelConnectionCheck {
     private const val COLOR = """(?i)\b(red|crimson|scarlet)\b|红色|红"""
-    private const val NEGATIVE = """(?i)\b(not|no|cannot|can't|unable|don't|doesn't|didn't|fail(?:ed)?|unsupported)\b|不支持|无法|不能|看不|没有|不是"""
+    private const val REFUSAL = """(?i)(do(?:es)? not|don't|doesn't|cannot|can't|unable to|fail(?:ed)? to)\s+(?:see|view|accept|process|understand|read|handle|support)\s+(?:image|images|photo|photos|picture|pictures)|\b(?:no image|not (?:a )?vision|text[- ]only|only text|unsupported image)\b|不支持(?:图片|图像|视觉|多模态)|无法(?:查看|识别|处理|读取|判断|确认)(?:图片|图像|颜色|红色)?|不能(?:查看|识别|处理|读取|判断|确认)(?:图片|图像|颜色|红色)?|识别不出(?:图片|颜色|红色)|看不到图片|没有看到图片|不是(?:红色|红)|只支持文本|仅支持文本"""
 
     fun passed(answer: String): Boolean {
         val a = answer.trim().lowercase()
         if (a.isEmpty()) return false
-        if (Regex(NEGATIVE).containsMatchIn(a)) return false
+        if (Regex(REFUSAL).containsMatchIn(a)) return false
         return Regex(COLOR).containsMatchIn(a)
     }
 }

@@ -13,6 +13,7 @@ class ModelConnectionCheckTest {
         assertTrue(ModelConnectionCheck.passed("红色"))
         assertTrue(ModelConnectionCheck.passed("图片是红色"))
         assertTrue(ModelConnectionCheck.passed("主色调：红"))
+        assertTrue(ModelConnectionCheck.passed("不是蓝色，是红色"))
     }
 
     @Test fun rejectsRefusalsAndWrongColors() {
@@ -21,5 +22,6 @@ class ModelConnectionCheckTest {
         assertFalse(ModelConnectionCheck.passed("does not support images"))
         assertFalse(ModelConnectionCheck.passed("不支持图片输入"))
         assertFalse(ModelConnectionCheck.passed("无法识别红色"))
+        assertFalse(ModelConnectionCheck.passed("Only text is supported"))
     }
 }
